@@ -85,7 +85,7 @@ def head_html(*, title: str, description: str, canonical_path: str, rel: str,
 {og_image_meta}  <meta name="twitter:card" content="{twitter_card}">
   <meta name="twitter:title" content="{esc(title)}">
   <meta name="twitter:description" content="{esc(description)}">
-{twitter_image_meta}  <meta name="theme-color" content="#0b6b5c" media="(prefers-color-scheme: light)">
+{twitter_image_meta}  <meta name="theme-color" content="#ff6699" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#121311" media="(prefers-color-scheme: dark)">
   <link rel="alternate" type="application/rss+xml" title="{SITE_NAME} RSS" href="{rel}feed.xml">
   <link rel="stylesheet" href="{rel}assets/style.css">
