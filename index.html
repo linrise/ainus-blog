@@ -86,18 +86,21 @@
     </div>
     <div class="tag-filter" role="group" aria-label="태그로 글 거르기" data-tag-filter>
         <!-- TAGS:START -->
-<span class="muted">첫 편이 공개되면 이곳에서 태그로 글을 걸러 볼 수 있습니다.</span>
+<button type="button" data-tag="*" aria-pressed="true">전체</button>
+        <button type="button" data-tag="점검" aria-pressed="false">점검</button>
 <!-- TAGS:END -->
     </div>
     <div class="post-list" id="post-list">
 <!-- POSTS:START -->
-<article class="card card-pending">
+<article class="card" data-post-card data-tags="점검">
   <div class="card-meta">
-    <span class="badge badge-ep">EP.01</span>
-    <span>준비 중</span>
+    <span class="badge badge-ep">EP.98</span>
+    <time datetime="2026-12-31">2026.12.31</time>
+    <span>약 1분</span>
   </div>
-  <h3 class="card-title">오픈 채팅방 초대 코드에서 시작된 이야기</h3>
-  <p class="card-desc">첫 편은 승인을 거쳐 공개됩니다. EP.01부터 2026년 11월에서 현재까지의 기록을 차례대로 연재합니다.</p>
+  <h3 class="card-title"><a href="posts/e2e-pipeline-check/">파이프라인 점검용 임시 글</a></h3>
+  <p class="card-desc">자동 빌드 파이프라인 동작 확인용 임시 글입니다. 확인 후 삭제됩니다.</p>
+  <ul class="tag-list" aria-label="태그"><li>점검</li></ul>
 </article>
 <!-- POSTS:END -->
     </div>
