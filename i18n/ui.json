@@ -1,0 +1,54 @@
+{
+  "ko": {
+    "name": "한국어", "html_lang": "ko", "og_locale": "ko_KR", "date_format": "{y}.{m}.{d}",
+    "tagline": "AI 자동화 · 맥북 서버 운영 연대기",
+    "description": "2026년 11월, 오픈 채팅방 초대 코드에서 시작해 AI 비서와 함께 지금까지. 실제 운영에서 겪은 AI 자동화·맥북 서버·트러블슈팅을 시간순으로 기록합니다.",
+    "nav": {"home": "글", "about": "소개", "privacy": "개인정보", "contact": "문의"},
+    "nav_label": "주요 메뉴", "lang_label": "언어", "skip": "본문으로 건너뛰기", "home_label": "{site} 홈",
+    "footer_note": "직접 운영하며 겪은 AI 자동화·맥북 서버 트러블슈팅 기록. 개인정보는 비식별 처리합니다.",
+    "series": "연재 글", "post": "글", "toc": "목차", "tags": "태그", "all": "전체",
+    "read_long": "읽는 데 약 {n}분", "read_short": "약 {n}분", "per_minute": 450,
+    "back": "연재 목록", "prev": "이전 글", "next": "다음 글", "post_nav": "글 이동",
+    "post_note": "이 글은 실제 운영 기록을 비식별 처리해 재구성했습니다.",
+    "tags_empty": "첫 편이 공개되면 이곳에서 태그로 글을 걸러 볼 수 있습니다."
+  },
+  "en": {
+    "name": "English", "html_lang": "en", "og_locale": "en_US", "date_format": "{y}-{m}-{d}",
+    "tagline": "AI automation · A MacBook server chronicle",
+    "description": "It started in November 2026 with an invite code in an open chat room, and an AI assistant has been part of the story ever since. A chronological record of AI automation, a MacBook server, and real troubleshooting.",
+    "nav": {"home": "Posts", "about": "About", "privacy": "Privacy", "contact": "Contact"},
+    "nav_label": "Main menu", "lang_label": "Language", "skip": "Skip to content", "home_label": "{site} home",
+    "footer_note": "Notes on AI automation and MacBook server troubleshooting from hands-on experience. Personal details are removed.",
+    "series": "Episodes", "post": "Post", "toc": "Contents", "tags": "Tags", "all": "All",
+    "read_long": "About {n} min read", "read_short": "About {n} min", "per_minute": 1100,
+    "back": "All episodes", "prev": "Previous", "next": "Next", "post_nav": "Post navigation",
+    "post_note": "This story is based on real records, with personal details removed.",
+    "tags_empty": "Once the first episode is out, you can filter posts by tag here."
+  },
+  "ru": {
+    "name": "Русский", "html_lang": "ru", "og_locale": "ru_RU", "date_format": "{d}.{m}.{y}",
+    "tagline": "ИИ-автоматизация · Хроника сервера на MacBook",
+    "description": "Всё началось в ноябре 2026 года с кода приглашения в открытом чате, и с тех пор рядом ИИ-помощник. Хроника автоматизации с ИИ, сервера на MacBook и настоящих неполадок, по порядку.",
+    "nav": {"home": "Записи", "about": "О блоге", "privacy": "Данные", "contact": "Контакты"},
+    "nav_label": "Главное меню", "lang_label": "Язык", "skip": "Перейти к содержанию", "home_label": "{site}, главная",
+    "footer_note": "Записи об ИИ-автоматизации и неполадках сервера на MacBook из личного опыта. Личные данные удалены.",
+    "series": "Выпуски", "post": "Запись", "toc": "Содержание", "tags": "Теги", "all": "Все",
+    "read_long": "Читать около {n} мин", "read_short": "Около {n} мин", "per_minute": 1000,
+    "back": "Все выпуски", "prev": "Предыдущий", "next": "Следующий", "post_nav": "Переход между записями",
+    "post_note": "История основана на реальных записях. Личные данные удалены.",
+    "tags_empty": "Когда выйдет первый выпуск, здесь можно будет отбирать записи по тегам."
+  },
+  "zh": {
+    "name": "中文", "html_lang": "zh-Hans", "og_locale": "zh_CN", "date_format": "{y}.{m}.{d}",
+    "tagline": "AI自动化 · MacBook服务器运维编年记",
+    "description": "从2026年11月公开聊天室里的一个邀请码开始，与AI助手一路走到今天。按时间顺序记录真实运维中遇到的AI自动化、MacBook服务器和故障排查。",
+    "nav": {"home": "文章", "about": "关于", "privacy": "隐私", "contact": "联系"},
+    "nav_label": "主菜单", "lang_label": "语言", "skip": "跳到正文", "home_label": "{site} 首页",
+    "footer_note": "亲自运维中遇到的AI自动化与MacBook服务器故障排查记录。个人信息均已去标识化。",
+    "series": "连载", "post": "文章", "toc": "目录", "tags": "标签", "all": "全部",
+    "read_long": "阅读约{n}分钟", "read_short": "约{n}分钟", "per_minute": 400,
+    "back": "连载列表", "prev": "上一篇", "next": "下一篇", "post_nav": "文章导航",
+    "post_note": "本文根据真实运维记录改写，个人信息均已去标识化。",
+    "tags_empty": "第一话公开后，可以在这里按标签筛选文章。"
+  }
+}

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>blog.ainus.dev — ИИ-автоматизация · Хроника сервера на MacBook</title>
+    <link>https://blog.ainus.dev/ru/</link>
+    <description>Всё началось в ноябре 2026 года с кода приглашения в открытом чате, и с тех пор рядом ИИ-помощник. Хроника автоматизации с ИИ, сервера на MacBook и настоящих неполадок, по порядку.</description>
+    <language>ru</language>
+    <atom:link href="https://blog.ainus.dev/ru/feed.xml" rel="self" type="application/rss+xml"/>
+    <lastBuildDate>Wed, 30 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <item>
+      <title>Почта и планы уже разобраны? Я ведь даже не просил</title>
+      <link>https://blog.ainus.dev/ru/posts/ep01-invitation-code/</link>
+      <guid isPermaLink="true">https://blog.ainus.dev/ru/posts/ep01-invitation-code/</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
+      <category>Хроника, ИИ-помощник, Комикс</category>
+      <description>Один день обычного мужчины за сорок, который работает на объектах. Помощник по имени Пикл, установленный по коду приглашения из открытого чата, сам разбирает почту за прошлую неделю и напоминает о завтрашних делах, хотя его никто не просил. Светлый и лёгкий вертикальный комикс из 10 кадров.</description>
+    </item>
+  </channel>
+</rss>

@@ -62,6 +62,17 @@ html {
   scroll-behavior: smooth;
 }
 
+:lang(zh-Hans) {
+  --font-sans: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", sans-serif;
+}
+
+/* 낱말 단위 줄바꿈(keep-all)은 띄어쓰기가 있는 글에만 맞다. 중국어는 글자 단위로 넘긴다. */
+html:lang(zh-Hans) body,
+html:lang(zh-Hans) body * {
+  word-break: normal;
+  line-break: strict;
+}
+
 body {
   margin: 0;
   background: var(--bg);
@@ -116,6 +127,39 @@ a:hover {
 .wrap {
   width: min(calc(100% - var(--gutter) * 2), var(--wide));
   margin-inline: auto;
+}
+
+/* ---------- language menu ---------- */
+
+.lang-nav {
+  border-bottom: 1px solid var(--line);
+}
+
+.lang-nav-inner {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.1rem;
+  padding-block: 0.15rem;
+}
+
+.lang-nav a {
+  color: var(--text-soft);
+  text-decoration: none;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  padding: 0.35rem 0.5rem;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.lang-nav a:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+.lang-nav a[aria-current] {
+  color: var(--accent);
+  font-weight: 700;
 }
 
 /* ---------- header ---------- */
@@ -200,6 +244,33 @@ a:hover {
   .site-nav a {
     font-size: 0.9rem;
     padding: 0.35rem 0.55rem;
+  }
+}
+
+/* 좁은 화면에서 블로그 이름과 메뉴가 겹치지 않게 이름 글자를 감춘다(>_ 표시는 남는다).
+   메뉴 글자 길이가 언어마다 달라 감추는 너비도 다르다. */
+@media (max-width: 345px) {
+  .brand-text {
+    display: none;
+  }
+}
+
+@media (max-width: 419px) {
+  :lang(en) .brand-text {
+    display: none;
+  }
+}
+
+@media (max-width: 519px) {
+  :lang(ru) .brand-text {
+    display: none;
+  }
+}
+
+@media (max-width: 359px) {
+  :lang(ru) .site-nav a {
+    font-size: 0.78rem;
+    padding-inline: 0.28rem;
   }
 }
 

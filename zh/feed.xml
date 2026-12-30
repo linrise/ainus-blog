@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>blog.ainus.dev — AI自动化 · MacBook服务器运维编年记</title>
+    <link>https://blog.ainus.dev/zh/</link>
+    <description>从2026年11月公开聊天室里的一个邀请码开始，与AI助手一路走到今天。按时间顺序记录真实运维中遇到的AI自动化、MacBook服务器和故障排查。</description>
+    <language>zh-Hans</language>
+    <atom:link href="https://blog.ainus.dev/zh/feed.xml" rel="self" type="application/rss+xml"/>
+    <lastBuildDate>Wed, 30 Dec 2026 09:00:00 +0900</lastBuildDate>
+    <item>
+      <title>邮件和日程都理好了？我可什么都没说啊</title>
+      <link>https://blog.ainus.dev/zh/posts/ep01-invitation-code/</link>
+      <guid isPermaLink="true">https://blog.ainus.dev/zh/posts/ep01-invitation-code/</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
+      <category>编年记, AI助手, 漫画</category>
+      <description>一个在工地干活的普通四十来岁男人的一天。他用公开聊天室里的邀请码装上了助手“Pickle”，没想到自己还没开口，它就先把上周的邮件和明天的日程打理好了。明亮轻松的10格竖版漫画。</description>
+    </item>
+  </channel>
+</rss>
