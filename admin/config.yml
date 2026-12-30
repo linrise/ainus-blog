@@ -88,7 +88,7 @@ collections:
         required: false
         hint: "예: 연대기, AI 비서, 메일 정리"
       - name: image
-        i18n: duplicate
+        i18n: true  # 그림 속 글자가 언어마다 다르다
         label: 대표 이미지 (웹툰 컷·썸네일)
         widget: image
         required: false

@@ -288,6 +288,16 @@ class MachineFiles(BuildCase):
                     with self.subTest(lang=lang, post=src.name):
                         self.assertEqual(shape(tr), shape(src))
 
+    def test_글자가_든_그림은_자기_언어_것을_쓴다(self):
+        for lang in OTHERS:
+            for md in (ROOT / "posts" / lang).glob("*.md"):
+                for src in re.findall(r"/assets/uploads/[^\s)\"]+", md.read_text(encoding="utf-8")):
+                    path = ROOT / src.lstrip("/")
+                    own = path.with_name(f"{path.stem}.{lang}{path.suffix}")
+                    with self.subTest(lang=lang, image=src):
+                        self.assertTrue(path.is_file())
+                        self.assertFalse(own.exists(), f"{own.name} 이 있는데 쓰지 않는다")
+
 
 if __name__ == "__main__":
     unittest.main()
