@@ -8,11 +8,14 @@ GitHub Pages(무료)로 서빙하며, 빌드 도구 없이 표준 라이브러�
 - `index.html`, `about.html`, `privacy.html`, `contact.html`, `404.html` — 고정 페이지(각 페이지별 title·description·canonical·OG/Twitter Card·JSON-LD 포함)
 - `posts/*.md` — 글 원본(프런트매터 포함, `draft: true`는 비공개)
 - `posts/<slug>/index.html` — 빌드 결과 글 페이지 (커밋 대상)
+- `posts/en|ru|zh/*.md` — 번역 원고, `i18n/` — 언어별 화면 글자(`ui.json`)와 고정 페이지 번역
+- `en/`, `ru/`, `zh/` — 빌드 결과 번역 페이지 (손으로 고치지 않는다)
 - `admin/` — **Sveltia CMS 관리자 화면**(`/admin/`)과 설정(`config.yml`), 사용 안내(`README.md`)
 - `assets/` — 스타일시트·최소 스크립트
 - `assets/uploads/` — CMS에서 올린 이미지(대표 이미지·웹툰 컷) 저장소
 - `scripts/build.py` — 마크다운 → HTML(SEO 메타·JSON-LD 포함), 홈 카드·태그 필터·`sitemap.xml`·`feed.xml` 갱신
 - `scripts/redact_check.py` — 비식별 검사(실패 시 푸시 금지)
+- `tests/` — 빌드·언어 이동 시험(`python3 -m unittest discover -s tests`)
 - `.github/workflows/build.yml` — 글·이미지가 바뀔 때만 도는 최소 빌드 워크플로
 - `templates/post-template.md` — 새 글 템플릿
 - `robots.txt`, `CNAME`, `.nojekyll` — GitHub Pages·검색엔진 설정 (`robots.txt`는 `/admin/` 크롤링 차단, `sitemap.xml` 안내)
@@ -39,17 +42,28 @@ GitHub 저장소에 직접 커밋하는 무료 Git 기반 CMS(**Sveltia CMS**, D
 
 1. `templates/post-template.md`를 복사해 `posts/<slug>.md` 작성 (`episode: N`이 EP 번호, 공개하려면 `draft: false`)
 2. `python3 scripts/redact_check.py` — 통과(exit 0) 확인
-3. `python3 scripts/build.py` — 글 HTML, 홈 카드, `sitemap.xml`, `feed.xml` 재생성 (`draft: true` 글은 제외)
-4. `python3 scripts/redact_check.py` — 다시 통과 확인 후 커밋·푸시
+3. `python3 -m unittest discover -s tests` — 시험 통과 확인
+4. `python3 scripts/build.py` — 글 HTML, 홈 카드, `sitemap.xml`, `feed.xml` 재생성 (`draft: true` 글은 제외)
+5. `python3 scripts/redact_check.py` — 다시 통과 확인 후 커밋·푸시
 
-글·업로드 파일이 `main`에 푸시되면 `.github/workflows/build.yml`이 자동으로 비식별 검사 → 빌드 → 결과 커밋(`[skip ci]`)까지 수행합니다. Actions 실행 횟수를 줄이려고 `posts/*.md`, `assets/uploads/**`, 스크립트·워크플로 변경에만 반응합니다.
+글·업로드 파일이 `main`에 푸시되면 `.github/workflows/build.yml`이 자동으로 비식별 검사 → 시험 → 빌드 → 결과 커밋(`[skip ci]`)까지 수행합니다. Actions 실행 횟수를 줄이려고 `posts/**/*.md`, `i18n/**`, `assets/uploads/**`, 스크립트·시험·워크플로 변경에만 반응합니다.
+
+## 4개국어 (한국어 · English · Русский · 中文)
+
+- 한국어가 원문이고 주소는 예전 그대로입니다. 번역은 `/en/`, `/ru/`, `/zh/` 아래에 있습니다.
+- 번역 원고는 원문과 **같은 파일 이름**으로 `posts/<언어>/<slug>.md`에 둡니다.
+- 번역은 원문이 공개돼 있고, 번역 자신도 `draft: false`이며, 제목과 본문이 있을 때만 나옵니다. 원문을 초안으로 돌리면 번역도 함께 내려갑니다.
+- 고정 페이지(소개·문의·개인정보)의 한국어를 고치면 `i18n/<언어>/`의 번역도 함께 고칩니다.
+- 언어 자동 이동(`assets/lang.js`)은 언어가 붙지 않은 주소에서만 합니다.
+  순서는 직접 고른 언어 → 브라우저 언어 → 기기 시간대 → 영어입니다. 검색 로봇은 옮기지 않습니다.
 
 ## SEO
 
 - 페이지마다 고유한 `<title>`·`<meta name="description">`·`<link rel="canonical">`·`<meta name="robots" content="index, follow">`
-- Open Graph(`og:type`, `og:site_name`, `og:title`, `og:description`, `og:url`, `og:locale=ko_KR`, 대표 이미지가 있으면 `og:image`·`og:image:alt`)와 Twitter Card(이미지가 있으면 `summary_large_image`, 없으면 `summary`)
+- Open Graph(`og:type`, `og:site_name`, `og:title`, `og:description`, `og:url`, 언어별 `og:locale`, 대표 이미지가 있으면 `og:image`·`og:image:alt`)와 Twitter Card(이미지가 있으면 `summary_large_image`, 없으면 `summary`)
 - 구조화 데이터(`application/ld+json`): 홈은 `WebSite`+`Blog`, 글은 `BlogPosting`+`BreadcrumbList`(작성자·발행자는 실명 없이 사이트 이름만 사용), 소개·개인정보·문의는 `WebPage` 계열
-- `sitemap.xml`·`feed.xml`은 발행 글만 포함하고 `/admin/`은 제외, `robots.txt`는 크롤링 허용 + `/admin/` 차단
+- 언어별 주소는 `hreflang`(`ko`, `en`, `ru`, `zh-Hans`, `x-default`)으로 서로 가리킵니다
+- `sitemap.xml`·`feed.xml`(언어마다 하나)은 발행 글만 포함하고 `/admin/`은 제외, `robots.txt`는 크롤링 허용 + `/admin/` 차단
 - `/admin/`은 `noindex, nofollow`
 
 ## 비식별 규칙

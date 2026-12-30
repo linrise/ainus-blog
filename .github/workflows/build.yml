@@ -6,7 +6,9 @@ on:
   push:
     branches: [main]
     paths:
-      - "posts/*.md"
+      - "posts/**/*.md"
+      - "i18n/**"
+      - "tests/**"
       - "assets/uploads/**"
       - "scripts/build.py"
       - "scripts/redact_check.py"
@@ -32,6 +34,9 @@ jobs:
 
       - name: 비식별 검사 (실패하면 빌드 중단)
         run: python3 scripts/redact_check.py
+
+      - name: 시험 (실패하면 빌드 중단)
+        run: python3 -m unittest discover -s tests
 
       - name: 정적 빌드
         run: python3 scripts/build.py
