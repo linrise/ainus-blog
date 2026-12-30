@@ -33,6 +33,8 @@ collections:
     extension: md
     format: frontmatter
     identifier_field: title
+    # posts/README.md처럼 date가 없는 안내 파일은 글 목록에서 숨긴다.
+    filter: { field: date, pattern: ".*" }
     summary: "{{date}} · {{title}} {{draft | ternary('(초안)', '')}}"
     fields:
       - name: title
