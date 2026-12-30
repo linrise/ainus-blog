@@ -556,6 +556,16 @@ main section {
   margin: 0 0 1.05rem;
 }
 
+.post-body img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.2rem auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+}
+
 .post-body strong {
   font-weight: 700;
   color: var(--text);

@@ -20,6 +20,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 from email.utils import format_datetime
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent.parent
 POSTS_DIR = ROOT / "posts"
@@ -50,8 +51,21 @@ def esc(text: str) -> str:
 
 
 def head_html(*, title: str, description: str, canonical_path: str, rel: str,
-              og_type: str = "website", extra_head: str = "") -> str:
+              og_type: str = "website", image: str = "", image_alt: str = "",
+              extra_head: str = "") -> str:
     canonical = SITE_URL + canonical_path
+    twitter_card = "summary_large_image" if image else "summary"
+    og_image_meta = ""
+    twitter_image_meta = ""
+    if image:
+        og_image_meta = (
+            f'  <meta property="og:image" content="{esc(image)}">\n'
+            f'  <meta property="og:image:alt" content="{esc(image_alt)}">\n'
+        )
+        twitter_image_meta = (
+            f'  <meta name="twitter:image" content="{esc(image)}">\n'
+            f'  <meta name="twitter:image:alt" content="{esc(image_alt)}">\n'
+        )
     return f"""<!doctype html>
 <html lang="ko">
 <head>
@@ -60,6 +74,7 @@ def head_html(*, title: str, description: str, canonical_path: str, rel: str,
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(description)}">
   <meta name="author" content="{SITE_NAME}">
+  <meta name="robots" content="index, follow">
   <link rel="canonical" href="{canonical}">
   <meta property="og:type" content="{og_type}">
   <meta property="og:site_name" content="{SITE_NAME}">
@@ -67,8 +82,10 @@ def head_html(*, title: str, description: str, canonical_path: str, rel: str,
   <meta property="og:description" content="{esc(description)}">
   <meta property="og:url" content="{canonical}">
   <meta property="og:locale" content="ko_KR">
-  <meta name="twitter:card" content="summary">
-  <meta name="theme-color" content="#0b6b5c" media="(prefers-color-scheme: light)">
+{og_image_meta}  <meta name="twitter:card" content="{twitter_card}">
+  <meta name="twitter:title" content="{esc(title)}">
+  <meta name="twitter:description" content="{esc(description)}">
+{twitter_image_meta}  <meta name="theme-color" content="#0b6b5c" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#121311" media="(prefers-color-scheme: dark)">
   <link rel="alternate" type="application/rss+xml" title="{SITE_NAME} RSS" href="{rel}feed.xml">
   <link rel="stylesheet" href="{rel}assets/style.css">
@@ -121,11 +138,19 @@ def render_inline(text: str) -> str:
 
     text = re.sub(r"`([^`]+)`", code_repl, text)
 
+    def image_repl(m: re.Match) -> str:
+        alt = html.escape(m.group(1), quote=True)
+        url = html.escape(m.group(2), quote=True)
+        return put(
+            f'<img src="{url}" alt="{alt}" loading="lazy" decoding="async">'
+        )
+
     def link_repl(m: re.Match) -> str:
         label = html.escape(m.group(1), quote=False)
         url = html.escape(m.group(2), quote=True)
         return put(f'<a href="{url}">{label}</a>')
 
+    text = re.sub(r"!\[([^\]]*)\]\(([^)\s]+)\)", image_repl, text)
     text = re.sub(r"\[([^\]]+)\]\(([^)\s]+)\)", link_repl, text)
     text = html.escape(text, quote=False)
     text = re.sub(r"\*\*([^*]+)\*\*", r"<strong>\1</strong>", text)
@@ -298,6 +323,38 @@ def png_size(path: Path) -> tuple[int, int] | None:
     return None
 
 
+def is_draft(meta: dict) -> bool:
+    """프런트매터의 draft 값이 참이면 비공개(초안)로 본다."""
+    return str(meta.get("draft", "")).strip().lower() in {"true", "yes", "1", "on"}
+
+
+def resolve_asset_path(value: str) -> str:
+    """image 값을 저장소 루트 기준 경로(assets/...) 또는 외부 URL로 정규화한다.
+
+    CMS가 저장하는 `/assets/uploads/x.png`(public_folder)와 예전 방식인
+    `ep01-comic.png`(assets/ 바로 아래 파일명) 둘 다 지원한다.
+    """
+    val = value.strip()
+    if not val:
+        return ""
+    if val.startswith(("http://", "https://")):
+        return val
+    if val.startswith("/"):
+        return val.lstrip("/")
+    if val.startswith("assets/"):
+        return val
+    return f"assets/{val}"
+
+
+def asset_url(path: str) -> str:
+    """저장소 기준 경로를 사이트 절대 URL로 바꾼다 (og:image·JSON-LD용)."""
+    if not path:
+        return ""
+    if path.startswith(("http://", "https://")):
+        return path
+    return f"{SITE_URL}/{quote(path)}"
+
+
 def load_posts() -> list[dict]:
     posts = []
     for path in sorted(POSTS_DIR.glob("*.md")):
@@ -305,9 +362,14 @@ def load_posts() -> list[dict]:
             continue
         raw = path.read_text(encoding="utf-8")
         meta, body = parse_front_matter(raw)
+        if is_draft(meta):
+            print(f"건너뜀(초안): posts/{path.name}")
+            continue
         slug = path.stem
+        url_slug = quote(slug)
         body_html, toc = render_markdown(body)
         plain = re.sub(r"`[^`]*`", "", body)
+        plain = re.sub(r"!\[[^\]]*\]\([^)]*\)", "", plain)
         plain = re.sub(r"\*\*|\[|\]|\([^)]*\)", "", plain)
         chars = len(re.findall(r"[가-힣A-Za-z0-9]", plain))
         read_min = max(1, round(chars / 450))
@@ -315,8 +377,11 @@ def load_posts() -> list[dict]:
         dt = datetime.strptime(date_str, "%Y-%m-%d").replace(tzinfo=KST)
         tags = [t.strip() for t in meta.get("tags", "").split(",") if t.strip()]
         episode = int(meta["episode"]) if meta.get("episode") else None
+        image_path = resolve_asset_path(meta.get("image", ""))
+        image_url = asset_url(image_path)
         posts.append({
             "slug": slug,
+            "url_slug": url_slug,
             "path": path,
             "meta": meta,
             "title": meta.get("title", slug),
@@ -329,9 +394,11 @@ def load_posts() -> list[dict]:
             "toc": toc,
             "chars": chars,
             "read_min": read_min,
-            "url": f"{SITE_URL}/posts/{slug}/",
-            "url_path": f"/posts/{slug}/",
+            "url": f"{SITE_URL}/posts/{url_slug}/",
+            "url_path": f"/posts/{url_slug}/",
             "image": meta.get("image", ""),
+            "image_path": image_path,
+            "image_url": image_url,
             "image_alt": meta.get("image_alt", meta.get("title", "")),
         })
     posts.sort(key=lambda p: (p["dt"], p["episode"] or 0))
@@ -340,6 +407,40 @@ def load_posts() -> list[dict]:
 
 def ep_label(post: dict) -> str:
     return f"EP.{post['episode']:02d}" if post["episode"] else "글"
+
+
+def post_jsonld(post: dict) -> dict:
+    """글 페이지용 Schema.org 구조화 데이터 (BlogPosting + BreadcrumbList).
+
+    작성자·발행자 이름은 실명 대신 사이트 이름만 쓰는 익명 표기다.
+    """
+    article: dict = {
+        "@type": "BlogPosting",
+        "@id": post["url"] + "#article",
+        "headline": post["title"],
+        "description": post["description"],
+        "datePublished": post["date"],
+        "dateModified": post["date"],
+        "inLanguage": "ko",
+        "mainEntityOfPage": post["url"],
+        "url": post["url"],
+        "author": {"@type": "Organization", "name": SITE_NAME, "url": SITE_URL + "/"},
+        "publisher": {"@type": "Organization", "name": SITE_NAME, "url": SITE_URL + "/"},
+        "isPartOf": {"@type": "Blog", "@id": SITE_URL + "/#blog", "name": f"{SITE_NAME} — {SITE_TAGLINE}"},
+    }
+    if post["image_url"]:
+        article["image"] = [post["image_url"]]
+    if post["tags"]:
+        article["keywords"] = ", ".join(post["tags"])
+    crumbs = {
+        "@type": "BreadcrumbList",
+        "@id": post["url"] + "#breadcrumb",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "연재 글", "item": SITE_URL + "/"},
+            {"@type": "ListItem", "position": 2, "name": post["title"], "item": post["url"]},
+        ],
+    }
+    return {"@context": "https://schema.org", "@graph": [article, crumbs]}
 
 
 # ---------------------------------------------------------------------------
@@ -364,12 +465,16 @@ def post_page_html(post: dict, prev_post: dict | None, next_post: dict | None) -
 """
 
     hero_html = ""
-    if post["image"]:
-        img_rel = f"{rel}assets/{post['image']}"
-        dims = png_size(ROOT / "assets" / post["image"])
+    if post["image_url"]:
+        dims = None
+        if not post["image_path"].startswith(("http://", "https://")):
+            img_src = f"{rel}{quote(post['image_path'])}"
+            dims = png_size(ROOT / post["image_path"])
+        else:
+            img_src = post["image_url"]
         dim_attr = f' width="{dims[0]}" height="{dims[1]}"' if dims else ""
         hero_html = f"""      <figure class="post-hero">
-        <img src="{esc(img_rel)}" alt="{esc(post['image_alt'])}"{dim_attr} loading="eager" decoding="async">
+        <img src="{esc(img_src)}" alt="{esc(post['image_alt'])}"{dim_attr} loading="lazy" decoding="async">
       </figure>
 """
 
@@ -379,25 +484,15 @@ def post_page_html(post: dict, prev_post: dict | None, next_post: dict | None) -
     nav_parts = ['<a href="../../index.html">← 연재 목록</a>']
     if prev_post:
         nav_parts.append(
-            f'<a class="post-nav-prev" href="../{prev_post["slug"]}/">이전 글 · {esc(ep_label(prev_post))}</a>'
+            f'<a class="post-nav-prev" href="../{prev_post["url_slug"]}/">이전 글 · {esc(ep_label(prev_post))}</a>'
         )
     if next_post:
         nav_parts.append(
-            f'<a class="post-nav-next" href="../{next_post["slug"]}/">다음 글 · {esc(ep_label(next_post))}</a>'
+            f'<a class="post-nav-next" href="../{next_post["url_slug"]}/">다음 글 · {esc(ep_label(next_post))}</a>'
         )
     post_nav = "\n        ".join(nav_parts)
 
-    jsonld = json.dumps({
-        "@context": "https://schema.org",
-        "@type": "BlogPosting",
-        "headline": post["title"],
-        "description": post["description"],
-        "datePublished": post["date"],
-        "inLanguage": "ko",
-        "mainEntityOfPage": post["url"],
-        "author": {"@type": "Organization", "name": SITE_NAME},
-        "publisher": {"@type": "Organization", "name": SITE_NAME},
-    }, ensure_ascii=False)
+    jsonld = json.dumps(post_jsonld(post), ensure_ascii=False)
     extra_head = f'  <script type="application/ld+json">{jsonld}</script>\n'
 
     head = head_html(
@@ -406,6 +501,8 @@ def post_page_html(post: dict, prev_post: dict | None, next_post: dict | None) -
         canonical_path=canonical_path,
         rel=rel,
         og_type="article",
+        image=post["image_url"],
+        image_alt=post["image_alt"],
         extra_head=extra_head,
     )
 
@@ -455,7 +552,7 @@ def card_html(post: dict) -> str:
     <time datetime="{post['date']}">{post['date'].replace('-', '.')}</time>
     <span>약 {post['read_min']}분</span>
   </div>
-  <h3 class="card-title"><a href="posts/{post['slug']}/">{esc(post['title'])}</a></h3>
+  <h3 class="card-title"><a href="posts/{post['url_slug']}/">{esc(post['title'])}</a></h3>
   <p class="card-desc">{esc(post['description'])}</p>
   <ul class="tag-list" aria-label="태그">{tags}</ul>
 </article>"""
@@ -560,6 +657,26 @@ def write_feed(posts: list[dict]) -> None:
     (ROOT / "feed.xml").write_text(xml, encoding="utf-8")
 
 
+def cleanup_stale_pages(published_slugs: set[str]) -> None:
+    """초안으로 바뀌었거나 삭제된 글의 예전 공개 HTML을 치운다."""
+    removed: list[str] = []
+    for child in sorted(POSTS_DIR.iterdir()):
+        if not child.is_dir() or child.name.startswith("."):
+            continue
+        if child.name in published_slugs:
+            continue
+        page = child / "index.html"
+        if page.exists():
+            page.unlink()
+            removed.append(child.name)
+        try:
+            child.rmdir()  # 비어 있을 때만 지워진다
+        except OSError:
+            pass
+    if removed:
+        print("삭제한 이전 글 페이지: " + ", ".join(removed))
+
+
 def main() -> int:
     posts = load_posts()
 
@@ -571,6 +688,7 @@ def main() -> int:
         (out_dir / "index.html").write_text(post_page_html(post, prev_post, next_post), encoding="utf-8")
         print(f"built posts/{post['slug']}/index.html  ({post['chars']}자, 약 {post['read_min']}분, 목차 {len(post['toc'])}개)")
 
+    cleanup_stale_pages({p["slug"] for p in posts})
     write_index_cards(posts)
     write_sitemap(posts)
     write_feed(posts)

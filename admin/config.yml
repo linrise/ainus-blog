@@ -1,0 +1,85 @@
+# blog.ainus.dev — Sveltia CMS 설정
+# GitHub 저장소(linrise/ainus-blog)에 직접 커밋하는 무료 Git 기반 CMS.
+# 로그인은 GitHub 세밀한(fine-grained) 개인 액세스 토큰만 사용한다(별도 OAuth 서버 없음, 비용 0원).
+
+backend:
+  name: github
+  repo: linrise/ainus-blog
+  branch: main
+  # OAuth 서버를 두지 않으므로 토큰 로그인만 허용한다.
+  auth_methods: [token]
+
+site_url: https://blog.ainus.dev
+display_url: https://blog.ainus.dev
+
+# 업로드한 이미지는 assets/uploads/ 에 커밋되고, 글에는 /assets/uploads/<파일명> 으로 기록된다.
+media_folder: assets/uploads
+public_folder: /assets/uploads
+
+# 파일명(슬러그) 규칙: 제목에서 만들되 한글은 그대로 유지한다.
+slug:
+  encoding: unicode
+  lowercase: true
+
+collections:
+  - name: posts
+    label: 연재 글
+    label_singular: 글
+    icon: article
+    folder: posts
+    create: true
+    # 파일 경로: posts/<slug>.md (제목으로 만든 슬러그)
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    identifier_field: title
+    summary: "{{date}} · {{title}} {{draft | ternary('(초안)', '')}}"
+    fields:
+      - name: title
+        label: 제목
+        widget: string
+        hint: "글 제목이자 목록 카드 제목입니다. 파일명(주소)도 이 제목에서 만들어집니다."
+      - name: date
+        label: 발행일
+        widget: datetime
+        type: date
+        format: YYYY-MM-DD
+        default: "{{now}}"
+        hint: "목록 정렬과 RSS 발행일에 쓰입니다."
+      - name: episode
+        label: EP 번호
+        widget: number
+        value_type: int
+        min: 1
+        required: false
+        hint: "연재 번호(숫자만, 예: 1). 비워 두면 '글'로 표시됩니다."
+      - name: draft
+        label: 초안 (비공개)
+        widget: boolean
+        default: true
+        required: false
+        hint: "체크하면 사이트·사이트맵·RSS에 나오지 않습니다. 공개하려면 체크를 풀고 저장하세요."
+      - name: description
+        label: 요약 (목록 카드·검색 미리보기)
+        widget: text
+        required: false
+        hint: "목록 카드, 검색 설명(meta description), SNS 미리보기에 쓰입니다."
+      - name: tags
+        label: 태그 (쉼표로 구분)
+        widget: string
+        required: false
+        hint: "예: 연대기, AI 비서, 메일 정리"
+      - name: image
+        label: 대표 이미지 (웹툰 컷·썸네일)
+        widget: image
+        required: false
+        hint: "업로드하면 assets/uploads에 저장되고, 글 대표 이미지이자 og:image로도 쓰입니다."
+      - name: image_alt
+        label: 대표 이미지 설명 (대체 텍스트)
+        widget: string
+        required: false
+        hint: "이미지를 못 볼 때 읽히는 설명이자 og:image:alt 값입니다."
+      - name: body
+        label: 본문
+        widget: markdown
+        hint: "마크다운 본문. 본문 중간에 이미지를 넣으면 그대로 assets/uploads에서 불러옵니다."

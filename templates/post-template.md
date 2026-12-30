@@ -2,9 +2,10 @@
 title: "EP.00 — 새 글 제목을 여기에"
 date: 2026-01-01
 episode: 2
+draft: true
 tags: 연대기, AI 비서
 description: "목록 카드와 검색·SNS 미리보기에 쓰일 한두 문장 요약."
-image: ep02-comic.png
+image: /assets/uploads/ep02-comic.png
 image_alt: "EP.02 4컷 생활툰 설명"
 ---
 
@@ -47,7 +48,9 @@ def hello(name: str) -> str:
 <!--
 작성 후 체크리스트:
 1. 실명·전화번호·주소·이메일·핸들·사건번호·API 키/토큰·내부 경로·내부 IP·내부 전용 규칙이 없는가
+   (image는 대표 이미지이자 og:image·구조화 데이터의 image로 쓰이고, image_alt는 og:image:alt로 쓰인다)
 2. python3 scripts/redact_check.py  → exit 0
 3. python3 scripts/build.py        → posts/<slug>/index.html, index.html 카드, sitemap.xml, feed.xml 갱신
+   (draft: true 인 글은 빌드에서 빠진다. 공개할 때만 draft: false 로 바꾼다)
 4. python3 scripts/redact_check.py  → 다시 exit 0 확인 후 커밋·푸시
 -->
