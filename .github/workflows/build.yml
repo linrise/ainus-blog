@@ -1,0 +1,55 @@
+name: 블로그 빌드
+
+# CMS(/admin/)나 직접 편집으로 글이나 업로드 파일이 바뀔 때만 돈다.
+# 빌드 결과(글 HTML·홈 카드·sitemap·feed)는 봇이 다시 커밋하고, [skip ci]로 재실행을 막는다.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "posts/**/*.md"
+      - "i18n/**"
+      - "tests/**"
+      - "assets/uploads/**"
+      - "scripts/build.py"
+      - "scripts/redact_check.py"
+      - ".github/workflows/build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blog-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 저장소 받기
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: 비식별 검사 (실패하면 빌드 중단)
+        run: python3 scripts/redact_check.py
+
+      - name: 시험 (실패하면 빌드 중단)
+        run: python3 -m unittest discover -s tests
+
+      - name: 정적 빌드
+        run: python3 scripts/build.py
+
+      - name: 빌드 결과 커밋·푸시
+        run: |
+          git config user.name "blog-builder"
+          git config user.email "blog-builder@localhost"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "커밋할 변경 없음"
+            exit 0
+          fi
+          git commit -m "chore: 블로그 빌드 결과 갱신 [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main

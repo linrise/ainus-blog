@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>blog.ainus.dev — AI 자동화 · 맥북 서버 운영 연대기</title>
+  <meta name="description" content="2026년 11월, 오픈 채팅방 초대 코드에서 시작해 AI 비서와 함께 지금까지. 실제 운영에서 겪은 AI 자동화·맥북 서버·트러블슈팅을 시간순으로 기록합니다.">
+  <meta name="author" content="blog.ainus.dev">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://blog.ainus.dev/">
+  <!-- LANG:HEAD:START -->
+  <link rel="alternate" hreflang="ko" href="https://blog.ainus.dev/">
+  <link rel="alternate" hreflang="en" href="https://blog.ainus.dev/en/">
+  <link rel="alternate" hreflang="ru" href="https://blog.ainus.dev/ru/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://blog.ainus.dev/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://blog.ainus.dev/">
+  <script src="assets/lang.js"></script>
+<!-- LANG:HEAD:END -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="blog.ainus.dev">
+  <meta property="og:title" content="blog.ainus.dev — AI 자동화 · 맥북 서버 운영 연대기">
+  <meta property="og:description" content="2026년 11월, 오픈 채팅방 초대 코드에서 시작해 AI 비서와 함께 지금까지. 실제 운영에서 겪은 AI 자동화·맥북 서버·트러블슈팅을 시간순으로 기록합니다.">
+  <meta property="og:url" content="https://blog.ainus.dev/">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="blog.ainus.dev — AI 자동화 · 맥북 서버 운영 연대기">
+  <meta name="twitter:description" content="2026년 11월, 오픈 채팅방 초대 코드에서 시작해 AI 비서와 함께 지금까지. 실제 운영에서 겪은 AI 자동화·맥북 서버·트러블슈팅을 시간순으로 기록합니다.">
+  <meta name="theme-color" content="#ff6699" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#121311" media="(prefers-color-scheme: dark)">
+  <link rel="alternate" type="application/rss+xml" title="blog.ainus.dev RSS" href="feed.xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://blog.ainus.dev/#website",
+        "url": "https://blog.ainus.dev/",
+        "name": "blog.ainus.dev",
+        "description": "2026년 11월, 오픈 채팅방 초대 코드에서 시작해 AI 비서와 함께 지금까지. 실제 운영에서 겪은 AI 자동화·맥북 서버·트러블슈팅을 시간순으로 기록합니다.",
+        "inLanguage": "ko",
+        "publisher": { "@type": "Organization", "name": "blog.ainus.dev", "url": "https://blog.ainus.dev/" }
+      },
+      {
+        "@type": "Blog",
+        "@id": "https://blog.ainus.dev/#blog",
+        "url": "https://blog.ainus.dev/",
+        "name": "blog.ainus.dev — AI 자동화 · 맥북 서버 운영 연대기",
+        "description": "2026년 11월, 오픈 채팅방 초대 코드에서 시작해 AI 비서와 함께 지금까지. 실제 운영에서 겪은 AI 자동화·맥북 서버·트러블슈팅을 시간순으로 기록합니다.",
+        "inLanguage": "ko",
+        "isPartOf": { "@id": "https://blog.ainus.dev/#website" }
+      }
+    ]
+  }
+  </script>
+  <!-- Google AdSense: 승인 후 발급받은 게시자 ID로 아래 스니펫의 주석을 해제하세요.
+       실제 ca-pub-… ID가 준비되기 전에는 스니펫을 넣지 않습니다.
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-YOUR_ADSENSE_ID" crossorigin="anonymous"></script>
+  -->
+</head>
+<body>
+<a class="skip-link" href="#content">본문으로 건너뛰기</a>
+<!-- LANG:NAV:START -->
+<nav class="lang-nav" aria-label="언어">
+  <div class="wrap lang-nav-inner">
+    <a href="./" lang="ko" hreflang="ko" data-lang="ko" aria-current="true">한국어</a>
+    <a href="en/" lang="en" hreflang="en" data-lang="en">English</a>
+    <a href="ru/" lang="ru" hreflang="ru" data-lang="ru">Русский</a>
+    <a href="zh/" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh">中文</a>
+  </div>
+</nav>
+<!-- LANG:NAV:END -->
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html" aria-label="blog.ainus.dev 홈">
+      <span class="brand-mark" aria-hidden="true">&gt;_</span>
+      <span class="brand-text">blog.ainus.dev</span>
+    </a>
+    <nav class="site-nav" aria-label="주요 메뉴">
+      <a href="index.html" aria-current="page">글</a>
+      <a href="about.html">소개</a>
+      <a href="privacy.html">개인정보</a>
+      <a href="contact.html">문의</a>
+    </nav>
+  </div>
+</header>
+<main id="content">
+  <section class="hero wrap">
+    <p class="eyebrow">연대기 · AI 자동화 · 맥북 서버 운영</p>
+    <h1>초대 코드 하나에서<br>시작된 이야기.</h1>
+    <p class="lead">2026년 11월, 오픈 채팅방 초대 코드에서 시작해 AI 비서와 함께 지금까지. 실제로 겪은 일을 가장 처음부터 시간순으로 연재합니다. 모든 편은 승인을 거쳐 공개됩니다.</p>
+    <div class="hero-meta">
+      <span>EP.01 공개 · 주 1회 연재</span>
+      <span>Day 1 → 현재</span>
+      <span>순차 연재</span>
+    </div>
+  </section>
+
+  <section id="posts" class="wrap" aria-labelledby="posts-title">
+    <div class="section-head">
+      <h2 id="posts-title">연재 글</h2>
+      <p>EP.01부터 차례대로</p>
+    </div>
+    <div class="tag-filter" role="group" aria-label="태그로 글 거르기" data-tag-filter>
+        <!-- TAGS:START -->
+<button type="button" data-tag="*" aria-pressed="true">전체</button>
+        <button type="button" data-tag="연대기" aria-pressed="false">연대기</button>
+        <button type="button" data-tag="AI 비서" aria-pressed="false">AI 비서</button>
+        <button type="button" data-tag="웹툰" aria-pressed="false">웹툰</button>
+<!-- TAGS:END -->
+    </div>
+    <div class="post-list" id="post-list">
+<!-- POSTS:START -->
+<article class="card" data-post-card data-tags="연대기|AI 비서|웹툰">
+  <div class="card-meta">
+    <span class="badge badge-ep">EP.01</span>
+    <time datetime="2026-12-30">2026.12.30</time>
+    <span>약 3분</span>
+  </div>
+  <h3 class="card-title"><a href="posts/ep01-invitation-code/">메일도 일정도, 내가 말 안 했는데 챙겨줘?</a></h3>
+  <p class="card-desc">평범한 어느 하루. 오픈 채팅방의 초대 코드로 깔아 본 비서 &#x27;피클&#x27;이, 말하지도 않은 지난주 메일과 내일 일정을 먼저 챙겨 주기 시작한다. 밝고 가벼운 10컷 세로 스크롤 웹툰.</p>
+  <ul class="tag-list" aria-label="태그"><li>연대기</li><li>AI 비서</li><li>웹툰</li></ul>
+</article>
+<!-- POSTS:END -->
+    </div>
+  </section>
+
+  <section id="roadmap" class="wrap" aria-labelledby="roadmap-title">
+    <div class="section-head">
+      <h2 id="roadmap-title">연재 예고 · 아카이브 로드맵</h2>
+      <p>Day 1 → 현재</p>
+    </div>
+    <div class="roadmap">
+      <ol class="roadmap-list">
+        <li>
+          <span class="badge badge-ep">EP.01</span>
+          <a class="r-title" href="posts/ep01-invitation-code/">오픈 채팅방 초대 코드에서 시작된 이야기</a>
+          <span class="r-note">공개 2026.12.30. — 어느 저녁, 초대 코드 하나로 AI 비서를 처음 만났다.</span>
+        </li>
+        <li>
+          <span class="badge badge-soon">EP.02</span>
+          <span class="r-title">서브폰 AI 비서 합류, 그리고 14분 만에 메일함 900통 스캔</span>
+          <span class="r-note">발행 예정 2027.01.04. — 권한 연결 10분, 첫 메일함 훑기 4분.</span>
+        </li>
+        <li>
+          <span class="badge badge-soon">이후</span>
+          <span class="r-title">메일·일정 자동화 → 메신저 자동화와 검증 → 맥북 상주 서버 운영 → AI 백오피스</span>
+          <span class="r-note">연재 예정 — 2026년 11월에서 현재까지의 순서를 그대로 따라갑니다.</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="wrap" aria-label="블로그 소개">
+    <div class="panel">
+      <p><strong>이 블로그는?</strong> AI 비서와 자동화로 일하면서 실제로 부딪힌 문제와 해결을 비식별 처리해 남기는 기록입니다. 실명·연락처·계정·토큰·내부 규칙은 쓰지 않고, 시각·금액·테스트 수처럼 검증 가능한 수치는 그대로 적습니다.</p>
+      <p class="muted"><a href="about.html">소개와 비식별 원칙 보기 →</a></p>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p>© 2026 blog.ainus.dev · <a href="feed.xml">RSS</a> · <a href="https://github.com/linrise/ainus-blog">GitHub</a></p>
+    <p class="footer-note">직접 운영하며 겪은 AI 자동화·맥북 서버 트러블슈팅 기록. 개인정보는 비식별 처리합니다.</p>
+  </div>
+</footer>
+<script src="assets/app.js" defer></script>
+</body>
+</html>

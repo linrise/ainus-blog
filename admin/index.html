@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>글쓰기 — blog.ainus.dev</title>
+  <style>
+    #cms-loading {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-content: center;
+      text-align: center;
+      color-scheme: light dark;
+      background: Canvas;
+      color: CanvasText;
+      font: 16px system-ui, sans-serif;
+    }
+    /* 10초 넘게 걸리면 안내 문구를 보여 준다 */
+    #cms-loading .slow {
+      visibility: hidden;
+      animation: cms-show 0s 10s forwards;
+    }
+    @keyframes cms-show {
+      to { visibility: visible; }
+    }
+    /* 편집기가 뜨면 로딩 문구를 숨긴다 */
+    body:has(.app-shell) #cms-loading {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="cms-loading">
+    <p>편집기를 불러오는 중…</p>
+    <p class="slow">평소보다 오래 걸립니다. 인터넷 연결을 확인한 뒤 새로고침해 주세요.</p>
+  </div>
+  <!-- Sveltia CMS 고정 버전. 업데이트할 때는 아래 두 URL의 버전 숫자만 같이 바꾼다. -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/@sveltia/cms@5.27.1/dist/sveltia-cms.js"
+    onerror="this.onerror=null;this.src='https://unpkg.com/@sveltia/cms@5.27.1/dist/sveltia-cms.js';"></script>
+</body>
+</html>
