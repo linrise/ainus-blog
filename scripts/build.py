@@ -60,6 +60,8 @@ NAV_ITEMS = [
 ]
 # 언어별 인스타그램 계정 접미사 (블로그 zh ↔ 인스타그램 cn).
 INSTAGRAM_SUFFIX = {"ko": "kr", "en": "en", "ru": "ru", "zh": "cn"}
+# 네이버 도전만화는 한국어 연재만 있어 한국어 페이지(원문)에만 건다.
+NAVER_COMIC_URL = "https://comic.naver.com/challenge/list?titleId=859803"
 
 
 def esc(text: str) -> str:
@@ -210,11 +212,16 @@ def header_html(lang: str, paths: dict[str, str], rel: str, home: str, current: 
 def footer_html(lang: str, home: str) -> str:
     ui = UI[lang]
     ig = INSTAGRAM_SUFFIX[lang]
+    links = []
+    if lang == DEFAULT_LANG:
+        links.append(f"<a href=\"{NAVER_COMIC_URL}\" rel=\"noopener noreferrer\">{ui['channels_naver']}</a>")
+    links.append(f"<a href=\"https://www.instagram.com/pickle.diary.{ig}/\" rel=\"noopener noreferrer\">@pickle.diary.{ig}</a>")
+    channels = " · ".join(links)
     return f"""<footer class="site-footer">
   <div class="wrap footer-inner">
     <p>© 2026 {SITE_NAME} · <a href="{home}feed.xml">RSS</a> · <a href="https://github.com/linrise/ainus-blog">GitHub</a></p>
     <p class="footer-note">{ui['footer_note']}</p>
-    <p class="footer-channels">{ui['channels_note']} <a href="https://comic.naver.com/challenge/list?titleId=859803" rel="noopener noreferrer">{ui['channels_naver']}</a> · <a href="https://www.instagram.com/pickle.diary.{ig}/" rel="noopener noreferrer">@pickle.diary.{ig}</a></p>
+    <p class="footer-channels">{ui['channels_note']} {channels}</p>
   </div>
 </footer>"""
 
