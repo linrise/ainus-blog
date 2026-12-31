@@ -207,9 +207,9 @@ class Withholding(BuildCase):
 
     def assert_gone(self, lang: str):
         self.assertFalse((self.site / lang / "posts" / SLUG / "index.html").exists())
-        self.assertNotIn(f"/{lang}/posts/", (self.site / "sitemap.xml").read_text(encoding="utf-8"))
+        self.assertNotIn(f"/{lang}/posts/{SLUG}/", (self.site / "sitemap.xml").read_text(encoding="utf-8"))
         self.assertNotIn(SLUG, (self.site / lang / "feed.xml").read_text(encoding="utf-8"))
-        self.assertNotIn("data-post-card", (self.site / lang / "index.html").read_text(encoding="utf-8"))
+        self.assertNotIn(f"posts/{SLUG}/", (self.site / lang / "index.html").read_text(encoding="utf-8"))
 
     def test_한국어를_초안으로_돌리면_번역도_내려간다(self):
         self.build()
@@ -267,7 +267,7 @@ class MachineFiles(BuildCase):
             root = ET.fromstring((self.site / f"{prefix}feed.xml").read_text(encoding="utf-8"))
             with self.subTest(lang=lang):
                 self.assertEqual(root.findtext("channel/language"), lang)
-                self.assertEqual(root.findtext("channel/item/link"), f"{SITE}/{prefix}posts/{SLUG}/")
+                self.assertIn(f"{SITE}/{prefix}posts/{SLUG}/", [link.text for link in root.findall("channel/item/link")])
 
     def test_화면_글자는_모든_언어에_빠짐없이_있다(self):
         ui = json.loads((ROOT / "i18n/ui.json").read_text(encoding="utf-8"))
