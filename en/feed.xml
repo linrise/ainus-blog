@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>blog.ainus.dev — AI automation · A MacBook server chronicle</title>
+    <title>blog.ainus.dev — AI assistant webtoon · A daily chronicle</title>
     <link>https://blog.ainus.dev/en/</link>
-    <description>It started in November 2026 with an invite code in an open chat room, and an AI assistant has been part of the story ever since. A chronological record of AI automation, a MacBook server, and real troubleshooting.</description>
+    <description>A bright weekly webtoon about everyday life with Pickle, a tiny AI assistant that moved into my phone. From one invite code to sorted email and schedules, a new episode every Monday.</description>
     <language>en</language>
     <atom:link href="https://blog.ainus.dev/en/feed.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Fri, 01 Jan 2027 09:00:00 +0900</lastBuildDate>
     <item>
-      <title>Happy New Year 2027!</title>
+      <title>Happy New Year 2027! — Pickle&#x27;s New Year webtoon</title>
       <link>https://blog.ainus.dev/en/posts/new-year-2027/</link>
       <guid isPermaLink="true">https://blog.ainus.dev/en/posts/new-year-2027/</guid>
       <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
       <category>New Year, Webtoon</category>
-      <description>A New Year greeting from Pickle the little assistant, the main character, and one small lamb, on a hill at sunrise.</description>
+      <description>A New Year webtoon greeting from Pickle the little assistant, the main character, and one small lamb, on a hill at sunrise.</description>
     </item>
     <item>
-      <title>My email and my calendar, sorted? I never even asked.</title>
+      <title>My email and my calendar, sorted? I never even asked — AI assistant Pickle, EP.01</title>
       <link>https://blog.ainus.dev/en/posts/ep01-invitation-code/</link>
       <guid isPermaLink="true">https://blog.ainus.dev/en/posts/ep01-invitation-code/</guid>
       <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
-      <category>Chronicle, AI assistant, Webtoon</category>
-      <description>Just an ordinary day, told in ten bright, lighthearted panels. Pickle, a little assistant installed from an invite code in an open chat room, starts taking care of last week&#x27;s email and tomorrow&#x27;s schedule before I even ask.</description>
+      <category>Chronicle, AI assistant, Webtoon, Email sorting, Schedule management</category>
+      <description>An AI assistant sorts your email and schedule before you ask: last week&#x27;s inbox and tomorrow&#x27;s to-dos, in this bright 10-panel vertical webtoon (EP.01).</description>
     </item>
   </channel>
 </rss>

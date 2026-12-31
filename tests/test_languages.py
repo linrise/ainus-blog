@@ -202,6 +202,45 @@ class LanguageLinks(BuildCase):
                         self.assertTrue(url.path.startswith(f"/{lang}/"), href)
 
 
+class ChannelLinks(BuildCase):
+    """네이버 도전만화 링크는 한국어 페이지에만, 인스타 링크는 언어별 자기 계정만 건다."""
+    NAVER = "https://comic.naver.com/challenge/list?titleId=859803"
+    IG = {
+        "ko": "https://www.instagram.com/pickle.diary.kr/",
+        "en": "https://www.instagram.com/pickle.diary.en/",
+        "ru": "https://www.instagram.com/pickle.diary.ru/",
+        "zh": "https://www.instagram.com/pickle.diary.cn/",
+    }
+
+    def all_pages(self):
+        for name in (*PAGES, f"posts/{SLUG}/index.html", "posts/new-year-2027/index.html"):
+            yield name
+        for lang in OTHERS:
+            for name in (*PAGES, f"posts/{SLUG}/index.html", "posts/new-year-2027/index.html"):
+                yield f"{lang}/{name}"
+
+    def test_네이버_도전만화_링크는_한국어_페이지에만_있다(self):
+        self.build()
+        for rel in self.all_pages():
+            text = (self.site / rel).read_text(encoding="utf-8")
+            with self.subTest(page=rel):
+                if rel.split("/")[0] in OTHERS:
+                    self.assertNotIn("titleId=859803", text)
+                    self.assertNotIn("comic.naver.com", text)
+                else:
+                    self.assertIn(self.NAVER, text)
+
+    def test_인스타그램_링크는_자기_언어_계정으로_간다(self):
+        self.build()
+        for rel in self.all_pages():
+            lang = rel.split("/")[0] if rel.split("/")[0] in OTHERS else "ko"
+            text = (self.site / rel).read_text(encoding="utf-8")
+            with self.subTest(page=rel):
+                self.assertIn(self.IG[lang], text)
+                for other in set(self.IG.values()) - {self.IG[lang]}:
+                    self.assertNotIn(other, text)
+
+
 class Withholding(BuildCase):
     """공개하지 않기로 한 글이 다른 언어로 새어 나가지 않는다."""
 

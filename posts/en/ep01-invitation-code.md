@@ -1,10 +1,10 @@
 ---
-title: "My email and my calendar, sorted? I never even asked."
+title: "My email and my calendar, sorted? I never even asked — AI assistant Pickle, EP.01"
 date: 2026-12-30
 episode: 1
 draft: false
-description: "Just an ordinary day, told in ten bright, lighthearted panels. Pickle, a little assistant installed from an invite code in an open chat room, starts taking care of last week's email and tomorrow's schedule before I even ask."
-tags: Chronicle, AI assistant, Webtoon
+description: "An AI assistant sorts your email and schedule before you ask: last week's inbox and tomorrow's to-dos, in this bright 10-panel vertical webtoon (EP.01)."
+tags: Chronicle, AI assistant, Webtoon, Email sorting, Schedule management
 image: /assets/uploads/ep01/ep01-cover.en.jpg
 image_alt: "At a bright kitchen table, a small coral-red assistant shaped like the Korean letter ㄱ waves next to a smartphone while the main character smiles at it"
 ---

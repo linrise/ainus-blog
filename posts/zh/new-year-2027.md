@@ -1,8 +1,8 @@
 ---
-title: "2027年新年快乐"
+title: "2027年新年快乐 — Pickle的新年漫画"
 date: 2027-01-01
 draft: false
-description: "小助手Pickle、主人公和一只小羊，在日出的山坡上送来2027年的新年问候。"
+description: "新年问候漫画。小助手Pickle、主人公和一只小羊，在日出的山坡上送来2027年的新年问候。"
 tags: 新年问候, 漫画
 image: /assets/uploads/new-year-2027/zh.jpg
 image_alt: "日出时分的绿色山坡上，珊瑚红色的小助手和穿蓝衬衫的主人公在挥手，旁边坐着一只白色的小羊。上方写着“2027年 新年快乐”"
