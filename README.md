@@ -18,6 +18,7 @@ GitHub Pages(무료)로 서빙하며, 빌드 도구 없이 표준 라이브러�
 - `tests/` — 빌드·언어 이동 시험(`python3 -m unittest discover -s tests`)
 - `.github/workflows/build.yml` — 글·이미지가 바뀔 때만 도는 최소 빌드 워크플로
 - `templates/post-template.md` — 새 글 템플릿
+- `i18n/site.json` — 검색 등록 확인 값과 방문자 집계 값(공개 값). 비우면 그 태그를 만들지 않는다
 - `robots.txt`, `CNAME`, `.nojekyll` — GitHub Pages·검색엔진 설정 (`robots.txt`는 `/admin/` 크롤링 차단, `sitemap.xml` 안내)
 
 ## 관리자 화면에서 글쓰기 (`https://blog.ainus.dev/admin/`)

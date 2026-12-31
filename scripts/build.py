@@ -35,6 +35,14 @@ DEFAULT_LANG = "ko"
 UI: dict[str, dict] = json.loads((ROOT / "i18n" / "ui.json").read_text(encoding="utf-8"))
 LANGS = list(UI)
 OTHER_LANGS = [lang for lang in LANGS if lang != DEFAULT_LANG]
+# 검색 등록과 방문자 집계 값. 비어 있으면 그 태그를 만들지 않는다.
+SITE_TAGS: dict = json.loads((ROOT / "i18n" / "site.json").read_text(encoding="utf-8"))
+SITE_TAG_SHAPES = {
+    "google_verification": r"[A-Za-z0-9_-]{20,80}",
+    "naver_verification": r"[A-Za-z0-9]{20,80}",
+    "google_analytics_id": r"G-[A-Z0-9]{6,14}",
+    "cloudflare_token": r"[0-9a-f]{32}",
+}
 # 손으로 쓰는 페이지의 마지막 수정일 (sitemap 의 lastmod)
 PAGES_UPDATED = "2026-12-31"
 KST = timezone(timedelta(hours=9))
@@ -74,6 +82,35 @@ def lang_head_html(paths: dict[str, str], rel: str) -> str:
     ]
     lines.append(f'  <link rel="alternate" hreflang="x-default" href="{SITE_URL}{paths[DEFAULT_LANG]}">')
     lines.append(f'  <script src="{rel}assets/lang.js"></script>')
+    return "\n".join(lines)
+
+
+def site_tag(key: str) -> str:
+    """설정값 하나. 모양이 다르면 페이지에 넣지 않고 빌드를 멈춘다."""
+    value = SITE_TAGS[key]
+    if value and not re.fullmatch(SITE_TAG_SHAPES[key], value):
+        raise SystemExit(f"i18n/site.json 의 {key} 모양이 이상합니다")
+    return value
+
+
+def visitor_head_html() -> str:
+    """검색 등록 확인 태그와 방문자 집계 스크립트. 모든 페이지의 머리에 한 번씩 들어간다."""
+    lines = [
+        f'  <meta name="{name}-site-verification" content="{value}">'
+        for name, value in (("google", site_tag("google_verification")), ("naver", site_tag("naver_verification")))
+        if value
+    ]
+    if token := site_tag("cloudflare_token"):
+        lines.append('  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" '
+                     f"data-cf-beacon='{{\"token\": \"{token}\"}}'></script>")
+    if ga := site_tag("google_analytics_id"):
+        denied = {name: "denied" for name in ("analytics_storage", "ad_storage", "ad_user_data", "ad_personalization")}
+        consent = json.dumps({**denied, "region": SITE_TAGS["consent_regions"]})
+        lines += [
+            f'  <script async src="https://www.googletagmanager.com/gtag/js?id={ga}"></script>',
+            "  <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);}",
+            f"  gtag('consent', 'default', {consent}); gtag('js', new Date()); gtag('config', '{ga}');</script>",
+        ]
     return "\n".join(lines)
 
 
@@ -128,6 +165,7 @@ def head_html(*, lang: str, paths: dict[str, str], title: str, description: str,
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="{canonical}">
 {lang_head_html(paths, rel)}
+{visitor_head_html()}
   <meta property="og:type" content="{og_type}">
   <meta property="og:site_name" content="{SITE_NAME}">
   <meta property="og:title" content="{esc(title)}">
@@ -718,7 +756,7 @@ def write_default_lang_regions() -> None:
         path = ROOT / name
         paths = lang_paths(page_tail(name))
         text = path.read_text(encoding="utf-8")
-        text = replace_region(text, "<!-- LANG:HEAD:START -->", "<!-- LANG:HEAD:END -->", lang_head_html(paths, ""))
+        text = replace_region(text, "<!-- LANG:HEAD:START -->", "<!-- LANG:HEAD:END -->", lang_head_html(paths, "") + "\n" + visitor_head_html())
         text = replace_region(text, "<!-- LANG:NAV:START -->", "<!-- LANG:NAV:END -->", lang_nav_html(DEFAULT_LANG, paths, ""))
         path.write_text(text, encoding="utf-8")
 
