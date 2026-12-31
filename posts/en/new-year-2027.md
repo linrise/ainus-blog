@@ -1,8 +1,8 @@
 ---
-title: "Happy New Year 2027!"
+title: "Happy New Year 2027! — Pickle's New Year webtoon"
 date: 2027-01-01
 draft: false
-description: "A New Year greeting from Pickle the little assistant, the main character, and one small lamb, on a hill at sunrise."
+description: "A New Year webtoon greeting from Pickle the little assistant, the main character, and one small lamb, on a hill at sunrise."
 tags: New Year, Webtoon
 image: /assets/uploads/new-year-2027/en.jpg
 image_alt: "On a green hill at sunrise, a small coral-red assistant and the main character in a blue shirt wave hello, with a white lamb sitting beside them. The text above reads '2027 Happy New Year!'"

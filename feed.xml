@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
-    <title>blog.ainus.dev — AI 자동화 · 맥북 서버 운영 연대기</title>
+    <title>blog.ainus.dev — AI 비서 웹툰 · 일상 연대기</title>
     <link>https://blog.ainus.dev/</link>
-    <description>2026년 11월, 오픈 채팅방 초대 코드에서 시작해 AI 비서와 함께 지금까지. 실제 운영에서 겪은 AI 자동화·맥북 서버·트러블슈팅을 시간순으로 기록합니다.</description>
+    <description>폰 속에 생긴 귀여운 AI 비서 &#x27;피클&#x27;과 함께한 실제 일상 연대기 웹툰. 초대 코드 하나로 시작된 이야기부터 메일·일정 정리까지 매주 월요일 연재합니다.</description>
     <language>ko</language>
     <atom:link href="https://blog.ainus.dev/feed.xml" rel="self" type="application/rss+xml"/>
     <lastBuildDate>Fri, 01 Jan 2027 09:00:00 +0900</lastBuildDate>
     <item>
-      <title>2027년 새해 복 많이 받으세요</title>
+      <title>2027년 새해 복 많이 받으세요 — 피클의 새해 인사 웹툰</title>
       <link>https://blog.ainus.dev/posts/new-year-2027/</link>
       <guid isPermaLink="true">https://blog.ainus.dev/posts/new-year-2027/</guid>
       <pubDate>Fri, 01 Jan 2027 09:00:00 +0900</pubDate>
       <category>새해 인사, 웹툰</category>
-      <description>작은 비서 피클과 주인공, 그리고 새끼 양 한 마리가 해 뜨는 언덕에서 전하는 2027년 새해 인사.</description>
+      <description>새해 인사 웹툰. 작은 비서 피클과 주인공, 그리고 새끼 양 한 마리가 해 뜨는 언덕에서 전하는 2027년 새해 인사.</description>
     </item>
     <item>
-      <title>메일도 일정도, 내가 말 안 했는데 챙겨줘?</title>
+      <title>메일도 일정도, 내가 말 안 했는데 챙겨줘? — AI 비서 피클 1화</title>
       <link>https://blog.ainus.dev/posts/ep01-invitation-code/</link>
       <guid isPermaLink="true">https://blog.ainus.dev/posts/ep01-invitation-code/</guid>
       <pubDate>Wed, 30 Dec 2026 09:00:00 +0900</pubDate>
-      <category>연대기, AI 비서, 웹툰</category>
-      <description>평범한 어느 하루. 오픈 채팅방의 초대 코드로 깔아 본 비서 &#x27;피클&#x27;이, 말하지도 않은 지난주 메일과 내일 일정을 먼저 챙겨 주기 시작한다. 밝고 가벼운 10컷 세로 스크롤 웹툰.</description>
+      <category>연대기, AI 비서, 웹툰, 메일 정리, 일정 관리</category>
+      <description>AI 비서가 메일과 일정을 말 안 해도 먼저 챙겨 준다면? 오픈 채팅방 초대 코드로 설치한 비서 &#x27;피클&#x27;이 지난주 메일과 내일 일정을 알아서 정리해 주는 이야기. 밝고 가벼운 10컷 세로 웹툰, EP.01.</description>
     </item>
   </channel>
 </rss>

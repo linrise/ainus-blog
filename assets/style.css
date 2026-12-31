@@ -960,6 +960,15 @@ hr {
   color: var(--text-faint);
 }
 
+.footer-channels {
+  margin-top: 0.45rem;
+  color: var(--text-soft);
+}
+
+.footer-channels a {
+  font-weight: 600;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
