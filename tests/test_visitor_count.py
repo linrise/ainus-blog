@@ -56,6 +56,12 @@ class VisitorCount(BuildCase):
         self.assertIn("analytics_storage", rule)
         self.assertLess(consent.start(), head.index("gtag('config'"))
 
+    def test_네이버_소유_확인_파일이_있다(self):
+        """네이버 확인 값은 40자라 비밀값 검사에 걸린다. 태그 대신 파일로 확인한다."""
+        name = self.settings()["naver_file"]
+        self.assertRegex(name, r"^naver[0-9a-f]{32}\.html$")
+        self.assertEqual((ROOT / name).read_text(encoding="utf-8").strip(), f"naver-site-verification: {name}")
+
     def test_구글_소유_확인_파일이_있다(self):
         name = self.settings()["google_file"]
         self.assertEqual((ROOT / name).read_text(encoding="utf-8").strip(), f"google-site-verification: {name}")
