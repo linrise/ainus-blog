@@ -1,0 +1,9 @@
+{
+  "_comment": "검색 등록과 방문자 집계 값. 모두 공개 페이지에 그대로 나가는 값이다. 비우면 그 태그를 만들지 않는다. consent_regions 의 나라에서는 분석 쿠키를 쓰지 않는다.",
+  "google_verification": "1hkT91fJJ-rIUyqG9pv9z_Ri8GDifoEccgPSp6xFh_o",
+  "google_file": "google6823c1ed12266da9.html",
+  "naver_verification": "",
+  "google_analytics_id": "G-LGGDVCF535",
+  "cloudflare_token": "dc5b022bc7d84d208e2b3a62239fd976",
+  "consent_regions": ["AT", "BE", "BG", "HR", "CY", "CZ", "DK", "EE", "FI", "FR", "DE", "GR", "HU", "IS", "IE", "IT", "LV", "LI", "LT", "LU", "MT", "NL", "NO", "PL", "PT", "RO", "SK", "SI", "ES", "SE", "GB", "CH"]
+}
