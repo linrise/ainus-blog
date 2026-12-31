@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://blog.ainus.dev/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://blog.ainus.dev/about.html</loc>
@@ -17,12 +17,16 @@
     <lastmod>2026-12-31</lastmod>
   </url>
   <url>
+    <loc>https://blog.ainus.dev/posts/new-year-2027/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
     <loc>https://blog.ainus.dev/posts/ep01-invitation-code/</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://blog.ainus.dev/en/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://blog.ainus.dev/en/about.html</loc>
@@ -37,12 +41,16 @@
     <lastmod>2026-12-31</lastmod>
   </url>
   <url>
+    <loc>https://blog.ainus.dev/en/posts/new-year-2027/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
     <loc>https://blog.ainus.dev/en/posts/ep01-invitation-code/</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://blog.ainus.dev/ru/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://blog.ainus.dev/ru/about.html</loc>
@@ -57,12 +65,16 @@
     <lastmod>2026-12-31</lastmod>
   </url>
   <url>
+    <loc>https://blog.ainus.dev/ru/posts/new-year-2027/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
     <loc>https://blog.ainus.dev/ru/posts/ep01-invitation-code/</loc>
     <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://blog.ainus.dev/zh/</loc>
-    <lastmod>2026-12-31</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://blog.ainus.dev/zh/about.html</loc>
@@ -75,6 +87,10 @@
   <url>
     <loc>https://blog.ainus.dev/zh/contact.html</loc>
     <lastmod>2026-12-31</lastmod>
+  </url>
+  <url>
+    <loc>https://blog.ainus.dev/zh/posts/new-year-2027/</loc>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://blog.ainus.dev/zh/posts/ep01-invitation-code/</loc>
