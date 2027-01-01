@@ -399,10 +399,6 @@ main section {
   gap: 1rem;
 }
 
-#roadmap {
-  margin-top: 2.4rem;
-}
-
 @media (min-width: 700px) {
   .post-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -504,75 +500,6 @@ main section {
   background: var(--surface-2);
   border-radius: 6px;
   padding: 0.1rem 0.45rem;
-}
-
-/* ---------- roadmap ---------- */
-
-.roadmap {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 20px 18px;
-  box-shadow: var(--shadow);
-}
-
-@media (min-width: 700px) {
-  .roadmap {
-    padding: 1.25rem 1.25rem 1.1rem;
-  }
-}
-
-.roadmap-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  gap: 0.75rem;
-}
-
-.roadmap-list li {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.15rem 0.75rem;
-  align-items: start;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px dashed var(--line);
-}
-
-.roadmap-list li:last-child {
-  border-bottom: 0;
-  padding-bottom: 0;
-}
-
-.roadmap-list .badge {
-  grid-row: span 2;
-  margin-top: 0.15rem;
-}
-
-.roadmap-list .r-title {
-  font-weight: 700;
-  font-size: 0.95rem;
-  line-height: 1.5;
-}
-
-.roadmap-list .r-note {
-  grid-column: 2;
-  color: var(--text-soft);
-  font-size: 0.86rem;
-  line-height: 1.6;
-}
-
-.roadmap-list a {
-  text-decoration: none;
-}
-
-.roadmap-list a:hover {
-  text-decoration: underline;
-}
-
-.badge-soon {
-  color: var(--text-faint);
-  background: var(--surface-2);
 }
 
 /* ---------- post page ---------- */

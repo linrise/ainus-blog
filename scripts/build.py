@@ -789,20 +789,13 @@ def page_jsonld(lang: str, key: str, title: str, description: str, url: str) -> 
     }
 
 
-def unlink_missing_posts(text: str, slugs: set[str]) -> str:
-    """이 언어로 공개되지 않은 글을 가리키는 예고 링크는 글자만 남긴다."""
-    def repl(m: re.Match) -> str:
-        return m.group(0) if m.group(1) in slugs else f'<span class="r-title">{m.group(2)}</span>'
-    return re.sub(r'<a class="r-title" href="posts/([^"/]+)/">(.*?)</a>', repl, text)
-
-
 def write_translated_pages(lang: str, posts: list[dict]) -> None:
     rel, home = "../", ""
     out_dir = ROOT / lang
     out_dir.mkdir(exist_ok=True)
     for name, key in NAV_ITEMS:
         meta, body = parse_front_matter((ROOT / "i18n" / lang / name).read_text(encoding="utf-8"))
-        body = unlink_missing_posts(body.strip(), {p["url_slug"] for p in posts})
+        body = body.strip()
         if key == "home":
             body = fill_home(body, posts, lang)
         paths = lang_paths(page_tail(name))
