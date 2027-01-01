@@ -4,8 +4,8 @@ date: 2027-01-02
 draft: false
 description: "A tiny pink AI watches over remote developer Katya's nights — until IT security specialist Elena knocks on her door. Undeleted Feelings, Episode 0: three character cards."
 tags: GL, Yuri, Romance, Webtoon, Character intro
-image: /assets/uploads/gl0-prologue/en/prologue_strip.jpg
-image_alt: "Undeleted Feelings Episode 0 — three character cards: Katya, Elena, Kitya"
+image: /assets/uploads/gl0-prologue/en/card_01_katya.jpg
+image_alt: "Undeleted Feelings Episode 0 — character card of Katya"
 note: "Undeleted Feelings is a fictional webtoon with an original cast and story."
 ---
 

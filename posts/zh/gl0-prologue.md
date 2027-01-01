@@ -4,8 +4,8 @@ date: 2027-01-02
 draft: false
 description: "守护居家开发者卡佳夜晚的粉色 AI 吉祥物，以及某个深夜敲响她房门的 IT 安全专家叶莲娜。《未能删除的心》第0话，三张角色介绍卡。"
 tags: GL, 百合, 恋爱, 条漫, 角色介绍
-image: /assets/uploads/gl0-prologue/cn/prologue_strip.jpg
-image_alt: "《未能删除的心》第0话角色介绍卡三张——卡佳、叶莲娜、基佳"
+image: /assets/uploads/gl0-prologue/cn/card_01_katya.jpg
+image_alt: "《未能删除的心》第0话角色卡——女主角卡佳"
 note: "《未能删除的心》是虚构角色与故事的原创条漫。"
 ---
 

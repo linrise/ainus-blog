@@ -4,8 +4,8 @@ date: 2027-01-02
 draft: false
 description: "재택 개발자 카티야의 밤을 지켜 주는 분홍빛 AI 마스코트, 그리고 어느 밤 문을 두드린 IT 보안 전문가 엘레나. 《삭제하지 못한 마음》 0화, 캐릭터 소개 카드 3장."
 tags: GL, 백합, 로맨스, 웹툰, 캐릭터 소개
-image: /assets/uploads/gl0-prologue/kr/prologue_strip.jpg
-image_alt: "《삭제하지 못한 마음》 0화 캐릭터 소개 카드 3장 — 카티야, 엘레나, 키쨔"
+image: /assets/uploads/gl0-prologue/kr/card_01_katya.jpg
+image_alt: "《삭제하지 못한 마음》 0화 캐릭터 소개 카드 — 주인공 카티야"
 note: "《삭제하지 못한 마음》은 가상의 인물과 이야기를 그린 창작 웹툰입니다."
 ---
 
