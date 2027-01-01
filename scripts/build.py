@@ -624,6 +624,7 @@ def post_page_html(post: dict, prev_post: dict | None, next_post: dict | None) -
 
     tags_html = "".join(f"<li>{esc(t)}</li>" for t in post["tags"])
     ep = ep_label(post)
+    post_note = post["meta"].get("note") or ui["post_note"]
 
     nav_parts = [f'<a href="../../index.html">← {ui["back"]}</a>']
     if prev_post:
@@ -672,7 +673,7 @@ def post_page_html(post: dict, prev_post: dict | None, next_post: dict | None) -
 {post['body_html']}
     </div>
     <footer class="post-footer">
-      <p class="post-note">{ui['post_note']}</p>
+      <p class="post-note">{esc(post_note)}</p>
       <nav class="post-nav" aria-label="{ui['post_nav']}">
         {post_nav}
       </nav>

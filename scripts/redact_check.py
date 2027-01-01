@@ -101,6 +101,15 @@ RULES: list[tuple[str, re.Pattern]] = [
 ]
 
 
+# GL 연재 글에서만 허용하는 토큰(작품 캐릭터 이름). 다른 페이지와 다른 금지어는 그대로 막는다.
+GL_CHAR_TOKEN = "\ud0a4\uca14"  # GL 캐릭터 이름
+GL_POST_PAGE = re.compile(
+    r"^(?:(?:en|ru|zh)/)?posts/gl[^/]+\.md$"             # 글 원본
+    r"|^(?:(?:en|ru|zh)/)?posts/gl[^/]+/index\.html$"   # 빌드된 글 페이지
+    r"|^ja/posts/gl[^/]+/index\.html$"                    # 일본어판 정적 글 페이지
+)
+
+
 def iter_files(paths: list[Path]) -> list[Path]:
     files: list[Path] = []
     for base in paths:
@@ -134,8 +143,11 @@ def main(argv: list[str]) -> int:
             continue
         scanned += 1
         rel = path.relative_to(ROOT) if path.is_relative_to(ROOT) else path
+        gl_post_page = bool(GL_POST_PAGE.match(rel.as_posix()))
         for name, rx in RULES:
             for m in rx.finditer(text):
+                if gl_post_page and name == "banned_token" and m.group(0) == GL_CHAR_TOKEN:
+                    continue
                 snippet = m.group(0).replace("\n", " ")
                 if len(snippet) > 70:
                     snippet = snippet[:67] + "..."

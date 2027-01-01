@@ -6,7 +6,15 @@
     <description>Светлый еженедельный вебтун о повседневной жизни с Pickle — маленьким ИИ-помощником в телефоне. От одного кода приглашения до разобранной почты и расписания, новый выпуск каждый понедельник.</description>
     <language>ru</language>
     <atom:link href="https://blog.ainus.dev/ru/feed.xml" rel="self" type="application/rss+xml"/>
-    <lastBuildDate>Fri, 01 Jan 2027 09:00:00 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 02 Jan 2027 09:00:00 +0900</lastBuildDate>
+    <item>
+      <title>«Неудалённые чувства» — 0 · Знакомство с героями (Катя · Елена · Китя)</title>
+      <link>https://blog.ainus.dev/ru/posts/gl0-prologue/</link>
+      <guid isPermaLink="true">https://blog.ainus.dev/ru/posts/gl0-prologue/</guid>
+      <pubDate>Sat, 02 Jan 2027 09:00:00 +0900</pubDate>
+      <category>GL, Юри, Романтика, Вебтун, Герои</category>
+      <description>Ночную тишину разработчицы Кати охраняет розовый ИИ-маскот, а однажды в дверь стучится специалист по IT-безопасности Елена. «Неудалённые чувства», выпуск 0 — три карточки героев.</description>
+    </item>
     <item>
       <title>С Новым 2027 годом! — новогодний вебтун Pickle</title>
       <link>https://blog.ainus.dev/ru/posts/new-year-2027/</link>
