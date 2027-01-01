@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2027-01-01T08:39:51Z",
+  "updated_at": "2027-01-01T20:42:30Z",
   "episodes": {
     "ep01": {
       "instagram": {
@@ -81,6 +81,50 @@
         "L-c979fe0db271"
       ],
       "updated_at": "2027-01-01T08:39:51Z"
+    },
+    "gl0": {
+      "instagram": {
+        "kr": {
+          "permalink": "https://www.instagram.com/p/DhqrNzHj4Km/",
+          "media_id": "18109907501564644",
+          "media_type": "CAROUSEL_ALBUM",
+          "published_at": "2027-01-01T20:36:33+0000",
+          "slides": 3
+        },
+        "ru": {
+          "permalink": "https://www.instagram.com/p/DhqrSBnj0Gv/",
+          "media_id": "18355693942254769",
+          "media_type": "CAROUSEL_ALBUM",
+          "published_at": "2027-01-01T20:37:07+0000",
+          "slides": 3
+        },
+        "en": {
+          "permalink": "https://www.instagram.com/p/DhqrV6tkx1x/",
+          "media_id": "17974246998224616",
+          "media_type": "CAROUSEL_ALBUM",
+          "published_at": "2027-01-01T20:37:36+0000",
+          "slides": 3
+        },
+        "cn": {
+          "permalink": "https://www.instagram.com/p/DhqrZcpj1Wp/",
+          "media_id": "18136655404854442",
+          "media_type": "CAROUSEL_ALBUM",
+          "published_at": "2027-01-01T20:38:08+0000",
+          "slides": 3
+        }
+      },
+      "blog": {
+        "url": "https://blog.ainus.dev/posts/gl0-prologue/",
+        "urls": {
+          "ko": "https://blog.ainus.dev/posts/gl0-prologue/",
+          "ru": "https://blog.ainus.dev/ru/posts/gl0-prologue/",
+          "en": "https://blog.ainus.dev/en/posts/gl0-prologue/",
+          "zh": "https://blog.ainus.dev/zh/posts/gl0-prologue/",
+          "ja": "https://blog.ainus.dev/ja/posts/gl0-prologue/"
+        },
+        "commit": "00d0b0de"
+      },
+      "updated_at": "2027-01-01T20:42:30Z"
     }
   }
 }
