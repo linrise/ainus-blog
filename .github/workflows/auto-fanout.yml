@@ -1,0 +1,85 @@
+name: 인스타 자동 팬아웃
+
+# assets/uploads/insta-epXX/meta.json 이 main 에 올라오면 그 회차의 4개국어 캐러셀을
+# 병렬 발행한다. state/published_episodes.json 원장에 이미 발행으로 적힌 (회차, 언어)는
+# 다시 올리지 않는다(중복 방지).
+#
+# INSTAGRAM_SYSTEM_USER_TOKEN 저장소 시크릿이 없으면 실패하지 않고 dry-run 계획만
+# 출력하고 초록색으로 끝난다. 시크릿은 Settings → Secrets and variables → Actions
+# 에서 한 번 직접 추가한다(docs/auto-fanout.md 참고).
+on:
+  push:
+    branches: [main]
+    paths:
+      - "assets/uploads/insta-ep*/meta.json"
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "특정 회차만 실행 (예: ep04, 비우면 대기 중인 모든 회차)"
+        required: false
+        default: ""
+      dry_run:
+        description: "true 면 게시하지 않고 계획만 출력"
+        type: choice
+        options: ["true", "false"]
+        default: "true"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: insta-fanout
+  cancel-in-progress: false
+
+jobs:
+  fanout:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 저장소 받기
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: 실행 모드 결정
+        id: mode
+        env:
+          REQUESTED_DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || 'false' }}
+          HAS_TOKEN: ${{ secrets.INSTAGRAM_SYSTEM_USER_TOKEN != '' }}
+        run: |
+          if [ "$REQUESTED_DRY_RUN" = "true" ] || [ "$HAS_TOKEN" != "true" ]; then
+            echo "live=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "live=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 인스타 4계정 병렬 발행
+        env:
+          INSTAGRAM_SYSTEM_USER_TOKEN: ${{ secrets.INSTAGRAM_SYSTEM_USER_TOKEN }}
+          EPISODE: ${{ github.event_name == 'workflow_dispatch' && inputs.episode || '' }}
+          LIVE: ${{ steps.mode.outputs.live }}
+        run: |
+          args=()
+          if [ -n "$EPISODE" ]; then args+=(--episode "$EPISODE"); fi
+          if [ "$LIVE" = "true" ]; then
+            python3 scripts/fanout_instagram.py "${args[@]}"
+          else
+            if [ -z "$INSTAGRAM_SYSTEM_USER_TOKEN" ]; then
+              echo "::notice title=인스타 토큰 없음::저장소 시크릿 INSTAGRAM_SYSTEM_USER_TOKEN 이 없어 dry-run 으로만 실행합니다. Settings → Secrets and variables → Actions 에 추가하세요."
+            fi
+            python3 scripts/fanout_instagram.py --dry-run "${args[@]}"
+          fi
+
+      - name: 발행 원장 커밋
+        if: steps.mode.outputs.live == 'true'
+        run: |
+          if git diff --quiet -- state/published_episodes.json; then
+            echo "원장 변경 없음 — 커밋 생략"
+            exit 0
+          fi
+          git config user.name "insta-fanout"
+          git config user.email "insta-fanout@localhost"
+          git add state/published_episodes.json
+          git commit -m "chore: 인스타 발행 원장 갱신 [skip ci]"
+          git pull --rebase origin main
+          git push origin HEAD:main
